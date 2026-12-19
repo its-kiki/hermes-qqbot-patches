@@ -1,6 +1,6 @@
 --- a/adapter.py
 +++ b/adapter.py
-@@ -882,7 +882,8 @@
+@@ -981,7 +981,8 @@
  
          await self._ingest(
              d, msg_id, content, attachments_raw, timestamp, verbose=True,
@@ -10,7 +10,7 @@
  
      async def _handle_group_message(self, d, msg_id, content, author, timestamp) -> None:
          group_openid = str(d.get("group_openid", ""))
-@@ -891,7 +892,9 @@
+@@ -990,7 +991,9 @@
              return
          await self._ingest(
              d, msg_id, self._strip_at_mention(content), d.get("attachments"), timestamp,
@@ -21,7 +21,7 @@
  
      async def _handle_guild_message(self, d, msg_id, content, author, timestamp) -> None:
          channel_id = str(d.get("channel_id", ""))
-@@ -923,7 +926,8 @@
+@@ -1022,7 +1025,8 @@
              return
          await self._ingest(
              d, msg_id, content, d.get("attachments"), timestamp,

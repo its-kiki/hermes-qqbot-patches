@@ -4,9 +4,12 @@ Local patches for the Hermes **QQ Bot** platform plugin (`adapter.py`), kept
 separate so each fix can be applied, reviewed, or dropped independently —
 for example if upstream fixes one of them first.
 
-Target: `qqbot` plugin v2.0.1 from
+Target: `qqbot` plugin v2.0.2 from
 [`NousResearch/hermes-official-plugins`](https://github.com/NousResearch/hermes-official-plugins)
-(catalog pin `a2cd37a61a887b9f82125be046bb7e096e349610`), Hermes Agent 1.0.5.
+(catalog pin `29d4315d151fed9cd4c8c4e196f3dc5007ad4167`), Hermes Agent 1.0.5.
+The previous target was v2.0.1 (`a2cd37a6`); patch 02's context was refreshed
+for the chat-type-persistence hunks (`613bb0cc`/`7ca53b05`) in `_ingest` —
+semantics unchanged.
 
 Apply in order, to **both** copies when running `gateway.multiplex_profiles`
 — the multiplexer loads each profile's own plugin copy, so the default
